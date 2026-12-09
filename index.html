@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="과학교육과 화학 전공생의 관심 분야와 일상, 미래 목표를 담은 개인 홈페이지">
+  <title>나의 과학 이야기</title>
+  <style>
+    :root {
+      --lavender: #e9e2ff;
+      --purple: #8b78c9;
+      --deep-purple: #594b83;
+      --sky: #dff3ff;
+      --blue: #79b9dc;
+      --ink: #38364a;
+      --muted: #77758a;
+      --white: #fff;
+      --line: rgba(112, 99, 158, .14);
+      --shadow: 0 14px 40px rgba(91, 78, 137, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(223,243,255,.9), transparent 26rem),
+        radial-gradient(circle at 92% 20%, rgba(233,226,255,.85), transparent 28rem),
+        #faf9ff;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250,249,255,.82); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 850; letter-spacing: -.04em; color: var(--deep-purple); font-size: 1.08rem; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: var(--purple); }
+    .hero { padding: 88px 0 72px; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 42px; }
+    .eyebrow { color: var(--purple); font-size: .82rem; font-weight: 800; letter-spacing: .12em; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.12; letter-spacing: -.065em; margin: 14px 0 18px; color: #514675; }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 590px; margin: 0 0 28px; }
+    .button { display: inline-flex; align-items: center; gap: 8px; background: var(--purple); color: white; padding: 12px 19px; border-radius: 999px; font-weight: 750; box-shadow: 0 8px 20px rgba(139,120,201,.22); transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: #7663b4; }
+    .hero-art { min-height: 300px; border-radius: 42% 58% 54% 46% / 48% 43% 57% 52%; background: linear-gradient(145deg, #e6dcff, #d8f1ff); display: grid; place-items: center; position: relative; box-shadow: var(--shadow); overflow: hidden; }
+    .hero-art::before, .hero-art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; width: 230px; height: 230px; }
+    .hero-art::after { width: 285px; height: 285px; }
+    .flask { font-size: 7rem; filter: drop-shadow(0 12px 10px rgba(86,74,128,.13)); z-index: 1; }
+    .spark { position: absolute; color: white; font-size: 1.5rem; }
+    .s1 { top: 18%; left: 20%; } .s2 { bottom: 20%; right: 18%; font-size: 2rem; }
+    section { padding: 42px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head .eyebrow { letter-spacing: .1em; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -.045em; color: #514675; margin: 5px 0 0; }
+    .intro { color: var(--muted); margin: 8px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: rgba(255,255,255,.84); border: 1px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); }
+    .card-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--sky); font-size: 1.45rem; margin-bottom: 14px; }
+    .card:nth-child(2) .card-icon { background: var(--lavender); }
+    h3 { margin: 0 0 8px; color: #5d5084; font-size: 1.13rem; }
+    .card p { color: var(--muted); margin: 0; font-size: .95rem; }
+    .profile { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; }
+    .profile-main { background: linear-gradient(140deg, #e9e2ff, #e2f5ff); border: 0; }
+    .profile-main h3 { font-size: 1.35rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { padding: 6px 12px; background: rgba(255,255,255,.72); border: 1px solid rgba(126,111,176,.14); color: #6d5c9f; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+    .detail-list { display: grid; gap: 13px; }
+    .detail { display: grid; grid-template-columns: 105px 1fr; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .detail:last-child { border: 0; padding-bottom: 0; }
+    .detail strong { color: #7767a8; }
+    .detail span { color: var(--muted); }
+    .goal { background: linear-gradient(120deg, #e5f5ff, #f0eaff); border: 1px solid rgba(120,160,205,.16); border-radius: 28px; padding: 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .goal p { color: #69677d; margin: 8px 0 0; }
+    .goal-mark { font-size: 3.6rem; flex: 0 0 auto; }
+    .quiz-wrap { background: rgba(255,255,255,.88); border: 1px solid var(--line); border-radius: 28px; padding: 26px; box-shadow: var(--shadow); }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .quiz-count { color: var(--purple); font-size: .85rem; font-weight: 800; }
+    .question { font-size: 1.1rem; font-weight: 800; margin: 0 0 16px; }
+    .answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .answer { border: 1px solid #ded8f0; background: #fbfaff; color: #55516b; border-radius: 14px; padding: 13px 15px; text-align: left; font: inherit; cursor: pointer; transition: .18s; }
+    .answer:hover { border-color: var(--purple); background: #f3efff; }
+    .answer:focus-visible, a:focus-visible { outline: 3px solid #a9dafa; outline-offset: 3px; }
+    .answer.correct { border-color: #83c5a5; background: #edfaf2; }
+    .answer.wrong { border-color: #e6a5b2; background: #fff1f3; }
+    .feedback { min-height: 28px; color: var(--muted); margin: 14px 0 0; font-size: .92rem; }
+    .quiz-actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .small-btn { border: 0; cursor: pointer; border-radius: 999px; padding: 10px 16px; background: #e9e2ff; color: #665593; font: inherit; font-weight: 750; }
+    .small-btn:disabled { opacity: .45; cursor: not-allowed; }
+    footer { margin-top: 55px; padding: 28px 0 40px; border-top: 1px solid var(--line); text-align: center; color: #9692a8; font-size: .85rem; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; padding: 15px 0; flex-direction: column; gap: 8px; }
+      .nav-links { width: 100%; gap: 15px; overflow-x: auto; font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; padding: 58px 0 35px; gap: 25px; }
+      .hero-art { min-height: 220px; }
+      .flask { font-size: 5.5rem; }
+      .grid { grid-template-columns: 1fr; }
+      .profile { grid-template-columns: 1fr; }
+      .goal { align-items: flex-start; }
+      .answers { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">✦ 나의 과학 이야기</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#about">소개</a><a href="#interests">관심 분야</a><a href="#life">나의 일상</a><a href="#goal">미래 목표</a><a href="#quiz">과학 퀴즈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="home">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">MY LITTLE SCIENCE UNIVERSE</div>
+        <h1>호기심으로 채우는<br>나의 과학 이야기</h1>
+        <p>안녕하세요! 과학을 배우고, 탐구하고, 누군가에게 전하는 즐거움을 알아가는 과학교육과 화학 전공생입니다. 작은 궁금증에서 시작되는 저만의 이야기를 소개합니다.</p>
+        <a class="button" href="#about">나를 소개할게요 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-label="보라색과 하늘색 배경의 플라스크 일러스트">
+        <span class="spark s1">✧</span><span class="flask">⚗️</span><span class="spark s2">✦</span>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head"><div class="eyebrow">ABOUT ME</div><h2>반가워요, 저는 이런 사람이에요</h2><p class="intro">과학을 향한 호기심과 새로운 도전을 소중하게 생각합니다.</p></div>
+      <div class="profile">
+        <article class="card profile-main">
+          <div class="card-icon">🧪</div>
+          <h3>과학교육과 4학년</h3>
+          <p>대학교 과학교육과에서 화학을 세부 전공으로 공부하고 있습니다. 현재 4학년 2학기를 보내며 대학 생활을 마무리하고, 다음 단계의 배움을 준비하고 있어요.</p>
+          <div class="tag-row"><span class="tag">과학교육</span><span class="tag">화학 전공</span><span class="tag">4학년 2학기</span></div>
+        </article>
+        <article class="card">
+          <div class="detail-list">
+            <div class="detail"><strong>전공</strong><span>과학교육과 · 세부전공 화학</span></div>
+            <div class="detail"><strong>현재</strong><span>대학교 4학년 2학기 재학 중</span></div>
+            <div class="detail"><strong>관심 키워드</strong><span>화학, 생화학, 공학</span></div>
+            <div class="detail"><strong>나의 마음가짐</strong><span>궁금한 것은 직접 알아보고 꾸준히 성장하기!</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-head"><div class="eyebrow">MY INTERESTS</div><h2>내가 좋아하는 과학 분야</h2><p class="intro">배울수록 더 궁금해지는 세 가지 관심 분야예요.</p></div>
+      <div class="grid">
+        <article class="card"><div class="card-icon">⚗️</div><h3>화학 Chemistry</h3><p>물질의 구조와 성질, 그리고 다양한 화학 반응을 탐구하는 분야입니다. 눈에 보이지 않는 작은 입자들의 세계가 흥미로워요.</p></article>
+        <article class="card"><div class="card-icon">🧬</div><h3>생화학 Biochemistry</h3><p>생명체 안에서 일어나는 화학적 현상에 관심이 있습니다. 생명 현상을 분자 수준에서 이해하는 과정이 매력적이에요.</p></article>
+        <article class="card"><div class="card-icon">⚙️</div><h3>공학 Engineering</h3><p>과학적 원리를 실제 문제 해결에 연결하는 분야입니다. 아이디어가 기술과 새로운 가능성으로 이어지는 점이 좋아요.</p></article>
+      </div>
+    </section>
+
+    <section id="life">
+      <div class="section-head"><div class="eyebrow">BEYOND SCIENCE</div><h2>공부만큼 소중한 나의 일상</h2><p class="intro">쉬는 시간에도 저만의 소소한 즐거움을 찾아요!</p></div>
+      <div class="grid">
+        <article class="card"><div class="card-icon">😴</div><h3>잠자기</h3><p>하루의 피로를 풀어주는 최고의 휴식 시간! 푹 자고 나면 다시 힘을 낼 수 있어요.</p></article>
+        <article class="card"><div class="card-icon">🧸</div><h3>인형뽑기</h3><p>어떤 인형을 만날지 모르는 설렘과 뽑기에 성공했을 때의 뿌듯함을 즐깁니다.</p></article>
+        <article class="card"><div class="card-icon">🎮</div><h3>게임하기</h3><p>잠깐씩 게임을 하며 머리를 식히고, 새로운 재미와 도전을 즐기는 편이에요.</p></article>
+      </div>
+    </section>
+
+    <section id="goal">
+      <div class="section-head"><div class="eyebrow">NEXT CHAPTER</div><h2>앞으로의 나, 그리고 목표</h2></div>
+      <div class="goal">
+        <div><h3>가장 가까운 목표는 대학원 진학!</h3><p>관심 있는 분야를 더 깊이 공부하고 연구하며, 지금보다 넓은 시야와 전문성을 갖추고 싶습니다. 차근차근 경험을 쌓아 나만의 과학 이야기를 계속 이어가겠습니다.</p></div>
+        <div class="goal-mark" aria-hidden="true">🎓</div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="section-head"><div class="eyebrow">SCIENCE TIME</div><h2>재미로 풀어보는 과학 상식 퀴즈</h2><p class="intro">세 문제에 도전해 볼까요? 답을 고르면 바로 해설을 확인할 수 있어요.</p></div>
+      <div class="quiz-wrap">
+        <div class="quiz-top"><span class="quiz-count" id="quizCount">QUESTION 1 / 3</span><span class="tag" id="score">점수 0점</span></div>
+        <p class="question" id="question">물의 화학식은 무엇일까요?</p>
+        <div class="answers" id="answers">
+          <button class="answer" type="button" data-index="0">① H₂O</button>
+          <button class="answer" type="button" data-index="1">② CO₂</button>
+          <button class="answer" type="button" data-index="2">③ O₂</button>
+          <button class="answer" type="button" data-index="3">④ NaCl</button>
+        </div>
+        <p class="feedback" id="feedback" aria-live="polite">정답이라고 생각하는 보기를 선택해 보세요!</p>
+        <div class="quiz-actions"><button class="small-btn" id="nextBtn" type="button" disabled>다음 문제 →</button><button class="small-btn" id="restartBtn" type="button" hidden>처음부터 다시 풀기 ↻</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">✦ 나의 과학 이야기 · 호기심은 배움의 시작입니다 ✦</div></footer>
+
+  <script>
+    const quiz = [
+      {
+        question: "물의 화학식은 무엇일까요?",
+        choices: ["H₂O", "CO₂", "O₂", "NaCl"],
+        answer: 0,
+        explanation: "정답은 H₂O입니다! 물 분자는 수소 원자 2개와 산소 원자 1개로 이루어져 있어요."
+      },
+      {
+        question: "산성 용액에 푸른색 리트머스 종이를 넣으면 어떤 변화가 나타날까요?",
+        choices: ["붉은색으로 변한다", "푸른색을 유지한다", "초록색으로 변한다", "색이 완전히 사라진다"],
+        answer: 0,
+        explanation: "정답은 붉은색으로 변한다입니다. 산성 용액은 푸른색 리트머스 종이를 붉게 변화시켜요."
+      },
+      {
+        question: "세포에서 에너지를 만드는 과정과 밀접한 관련이 있는 세포 소기관은 무엇일까요?",
+        choices: ["핵", "미토콘드리아", "리보솜", "골지체"],
+        answer: 1,
+        explanation: "정답은 미토콘드리아입니다! 세포 호흡을 통해 ATP와 같은 에너지 운반 분자를 만드는 데 중요한 역할을 해요."
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const feedbackEl = document.getElementById("feedback");
+    const countEl = document.getElementById("quizCount");
+    const scoreEl = document.getElementById("score");
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function renderQuestion() {
+      const item = quiz[current];
+      answered = false;
+      countEl.textContent = `QUESTION ${current + 1} / ${quiz.length}`;
+      questionEl.textContent = item.question;
+      feedbackEl.textContent = "정답이라고 생각하는 보기를 선택해 보세요!";
+      scoreEl.textContent = `점수 ${score}점`;
+      nextBtn.disabled = true;
+      nextBtn.hidden = current === quiz.length - 1;
+      restartBtn.hidden = true;
+      answersEl.innerHTML = "";
+      item.choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.textContent = `${["①", "②", "③", "④"][index]} ${choice}`;
+        button.addEventListener("click", () => chooseAnswer(index));
+        answersEl.appendChild(button);
+      });
+    }
+
+    function chooseAnswer(index) {
+      if (answered) return;
+      answered = true;
+      const item = quiz[current];
+      const buttons = [...answersEl.querySelectorAll("button")];
+      buttons.forEach((button, i) => {
+        button.disabled = true;
+        if (i === item.answer) button.classList.add("correct");
+        else if (i === index) button.classList.add("wrong");
+      });
+      if (index === item.answer) {
+        score++;
+        feedbackEl.textContent = `정답이에요! ${item.explanation}`;
+      } else {
+        feedbackEl.textContent = `아쉽지만 정답은 ${item.choices[item.answer]}입니다. ${item.explanation}`;
+      }
+      scoreEl.textContent = `점수 ${score}점`;
+      if (current < quiz.length - 1) nextBtn.disabled = false;
+      else {
+        feedbackEl.textContent += ` 퀴즈 완료! 총 ${quiz.length}문제 중 ${score}문제를 맞혔어요.`;
+        restartBtn.hidden = false;
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (current < quiz.length - 1) {
+        current++;
+        renderQuestion();
+      }
+    });
+    restartBtn.addEventListener("click", () => {
+      current = 0;
+      score = 0;
+      renderQuestion();
+    });
+    renderQuestion();
+  </script>
+</body>
+</html>
